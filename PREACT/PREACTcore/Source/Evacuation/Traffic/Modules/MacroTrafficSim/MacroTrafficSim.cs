@@ -37,7 +37,7 @@ namespace PREACT.Traffic
             oldTotalCars = 0;
 
             output = new List<string>();            
-            string start = "Time [s],Injected _vehicleCount,Exiting _vehicleCount,Current _vehicleCount in system, Exiting people, Avg. v [km/h], Min. v [km/h]";
+            string start = "Time [s],Injected _vehicleCount,Exiting _vehicleCount,Current _vehicleCount in system, Exiting persons, Avg. v [km/h], Min. v [km/h]";
 
             for (int i = 0; i < _simulation.Evacuation.Destinations.Count; ++i)
             {

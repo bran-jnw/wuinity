@@ -16,7 +16,7 @@ namespace PREACT.Pedestrian
     {
         public HouseholdPlacer(string osmPBFFile) 
         {
-            //get total amount of desired people per square
+            //get total amount of desired persons per square
 
             //go through OSM and find residential buildings
             using (var fileStream = new FileInfo(osmPBFFile).OpenRead())
@@ -37,7 +37,7 @@ namespace PREACT.Pedestrian
                 CompleteWay[] completeWays = ways.Cast<CompleteWay>().ToArray();
             }
 
-            //place people at building locations
+            //place persons at building locations
         }
     }
 }

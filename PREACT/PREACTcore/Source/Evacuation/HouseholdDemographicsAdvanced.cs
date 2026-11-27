@@ -12,6 +12,7 @@ namespace PREACT.Evacuation
         private Dictionary<HouseholdType, Dictionary<AdultAgeBrackets, double>> _impairments;
         private Dictionary<HouseholdType, Dictionary<AdultAgeBrackets, double>> _employments;
         private Dictionary<HouseholdType, double> _workFromHome;
+        private Dictionary<HouseholdType, double> _inPreSchool;
         private Dictionary<HouseholdType, CDFSampler<int>> _childCounts;
         private Dictionary<HouseholdType, CDFSampler<ChildAgeBrackets>> _childAges;
         private Dictionary<HouseholdType, CDFSampler<int>> _vehicleCounts;
@@ -138,6 +139,22 @@ namespace PREACT.Evacuation
             }
 
             return childAgeBracket;
+        }
+
+        public bool GetInPreSchool(HouseholdType householdType)
+        {
+            bool inPreSchool = false;
+
+            bool success = _inPreSchool.TryGetValue(householdType, out double probability);
+            if (success)
+            {
+                if (Math.Random.valueD < probability)
+                {
+                    inPreSchool = true;
+                }
+            }
+
+            return inPreSchool;
         }
 
         public int GetVehicleCount(HouseholdType householdType)

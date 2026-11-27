@@ -45,7 +45,7 @@ namespace PREACT.Population
         }
 
         /// <summary>
-        /// Gets the total amount of people inside this cell. Uses array index.
+        /// Gets the total amount of persons inside this cell. Uses array index.
         /// </summary>
         /// <param name="x"></param>
         /// <param name="y"></param>
@@ -56,7 +56,7 @@ namespace PREACT.Population
         }
 
         /// <summary>
-        /// Get number of people in cell based on "world space" coordinates. Clamps to dimensions of defined area.
+        /// Get number of persons in cell based on "world space" coordinates. Clamps to dimensions of defined area.
         /// </summary>
         /// <param name="x"></param>
         /// <param name="y"></param>
@@ -85,7 +85,7 @@ namespace PREACT.Population
             _cellPopulations = new int[_cells.x * _cells.y];
             _cellRoadAccessLatLon = new Vector2d[_cells.x * _cells.y];
             _mask = new bool[_cells.x * _cells.y];
-            _cellArea = cellSize * cellSize / (1000000d); // people/square km
+            _cellArea = cellSize * cellSize / (1000000d); // persons/square km
             _totalPopulation = 0;
             _totalActiveCells = 0;
 
@@ -115,7 +115,7 @@ namespace PREACT.Population
                 }
             }
             
-            //the bilinear interpolation might not have conserved the amount of people correctly, or we have masked off some people
+            //the bilinear interpolation might not have conserved the amount of persons correctly, or we have masked off some persons
             //UPDATE: maybe issue to do this as the area of the GPW piece might be much larger than the area of interest
             if (localGPWData.TotalPopulation < _totalPopulation)
             {
@@ -150,7 +150,7 @@ namespace PREACT.Population
                     else
                     {
                         stuckPeople += _cellPopulations[i];
-                        //delete people in the current cell since we are relocating them
+                        //delete persons in the current cell since we are relocating them
                         _cellPopulations[i] = 0;
                     }
                 }
@@ -181,7 +181,7 @@ namespace PREACT.Population
         }
 
         /// <summary>
-        /// Relocates stuck people (no route in cell), relocation based on ratio between people in cell / total people, so relative density is conserved
+        /// Relocates stuck persons (no route in cell), relocation based on ratio between persons in cell / total persons, so relative density is conserved
         /// </summary>
         /// <param name="stuckPeople"></param>
         private void RelocateStuckPeople(int stuckPeople)
@@ -248,7 +248,7 @@ namespace PREACT.Population
         }    
 
         /// <summary>
-        /// Scales the actual poulation count from GPW down to desired amount of people
+        /// Scales the actual poulation count from GPW down to desired amount of persons
         /// </summary>
         /// <param name="desiredPopulation"></param>
         /// <returns></returns>
@@ -271,7 +271,7 @@ namespace PREACT.Population
             }
             _totalPopulation = newTotalPop;
 
-            //make sure we hit our target, if we have more people than cells we should always be lower if not matching since we are flooring the int
+            //make sure we hit our target, if we have more persons than cells we should always be lower if not matching since we are flooring the int
             if(desiredPopulation > _totalPopulation)
             {
                 int loopCount = desiredPopulation - _totalPopulation;
@@ -299,7 +299,7 @@ namespace PREACT.Population
                 _totalActiveCells = activeCellIndices.Count;
             }
 
-            Engine.Message(null, Engine.LogType.Log, "Re-scaled the population map to " + desiredPopulation + " people.");
+            Engine.Message(null, Engine.LogType.Log, "Re-scaled the population map to " + desiredPopulation + " persons.");
             //_populationData.Visualizer.CreatePopulationMapTexture(this);          
         }
 
@@ -365,7 +365,7 @@ namespace PREACT.Population
                 int.TryParse(d[5], out temp);
                 _cells.y = temp;
                 float.TryParse(d[6], out _cellSize);
-                _cellArea = _cellSize * _cellSize / 1000000d; // people/square km
+                _cellArea = _cellSize * _cellSize / 1000000d; // persons/square km
                 int.TryParse(d[7], out _totalPopulation);
                 _mask = new bool[_cells.x * _cells.y];
                 string[] dummy = d[8].Split(' ');
@@ -408,7 +408,7 @@ namespace PREACT.Population
                 int.TryParse(d[5], out temp);
                 _cells.y = temp;
                 float.TryParse(d[6], out _cellSize);
-                _cellArea = _cellSize * _cellSize / 1000000d; // people/square km
+                _cellArea = _cellSize * _cellSize / 1000000d; // persons/square km
                 int.TryParse(d[7], out _totalPopulation);
                 _cellPopulations = new int[_cells.x * _cells.y];
                 _mask = new bool[_cells.x * _cells.y];                
@@ -480,17 +480,17 @@ namespace PREACT.Population
             List<int> validCellIndices = new List<int>();
             List<Vector2d> validNetworkLatLons = new List<Vector2d>();
 
-            //tally up all people for scaling and diagnostics
+            //tally up all persons for scaling and diagnostics
             for(int i = 0; i < peopleCountRaw.Length; i++)
             {
                 float peopleInCellRaw = peopleCountRaw[i];
-                //tally up people raw
+                //tally up persons raw
                 if (peopleInCellRaw > 0)
                 {
                     totalPeopleRaw += peopleInCellRaw;
                 }
             }
-            Engine.Message(null, Engine.LogType.Log, $"Provided population raster contains {totalPeopleRaw} people (raw).");
+            Engine.Message(null, Engine.LogType.Log, $"Provided population raster contains {totalPeopleRaw} persons (raw).");
             float scalingFactor = totalPeopleCountTarget  <= 0 ? 1.0f : totalPeopleCountTarget / totalPeopleRaw;
             float totalPeopleRawScaled = totalPeopleRaw * scalingFactor;            
 
@@ -529,9 +529,9 @@ namespace PREACT.Population
                 }
             }
             int totalUnvalidPeople = (int)(0.5f + totalPeopleRawScaled - totalValidPeople);
-            Engine.Message(null, Engine.LogType.Log, $"{totalValidPeople} people could be placed in cells that are valid (attached to road network), the rest ({totalUnvalidPeople} people) will be distributed based on valid cell weights and random distribution for remainders.");
+            Engine.Message(null, Engine.LogType.Log, $"{totalValidPeople} persons could be placed in cells that are valid (attached to road network), the rest ({totalUnvalidPeople} persons) will be distributed based on valid cell weights and random distribution for remainders.");
 
-            //calculate weight of valid cells and add non-valid cells people            
+            //calculate weight of valid cells and add non-valid cells persons            
             int unvalidPeoplePlaced = 0;
             for (int i = 0; i < validCellIndices.Count; ++i)
             {
@@ -543,7 +543,7 @@ namespace PREACT.Population
                 peopleCount[index] += peopleToAddToCell;
             }
             totalUnvalidPeople -= unvalidPeoplePlaced;
-            Engine.Message(null, Engine.LogType.Log, $"{unvalidPeoplePlaced} people could be placed in cells based on cell weight, the remaining {totalUnvalidPeople} people will be placed randomly.");
+            Engine.Message(null, Engine.LogType.Log, $"{unvalidPeoplePlaced} persons could be placed in cells based on cell weight, the remaining {totalUnvalidPeople} persons will be placed randomly.");
 
             //we likely have a small remainder due to rounding of weights, just place them randomly            
             for (int i = 0; i < totalUnvalidPeople; i++)
@@ -606,7 +606,7 @@ namespace PREACT.Population
                 }
 
                 success = true;
-                Engine.Message(null, Engine.LogType.Log, $"Generated and saved population to file {outputFilePath}, totalling {controlTotalPeople} people in {totalHouseholds} households.");
+                Engine.Message(null, Engine.LogType.Log, $"Generated and saved population to file {outputFilePath}, totalling {controlTotalPeople} persons in {totalHouseholds} households.");
             }
         }
 

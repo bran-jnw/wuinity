@@ -15,7 +15,7 @@ using PREACT.Pedestrian;
 
 namespace PREACT.Pedestrian
 {
-/// A unit of people (could also be just one person) that travel together to reach their goal (car).
+/// A unit of persons (could also be just one person) that travel together to reach their goal (car).
 /// A response time and total travel time is pre-calculated when intialized and late rused to determine if they have reached that goal.
 	public class MacroHousehold
 	{

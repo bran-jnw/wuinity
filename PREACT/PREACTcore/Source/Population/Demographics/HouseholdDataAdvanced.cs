@@ -70,21 +70,34 @@ namespace PREACT.Evacuation
     {
         public bool inPreSchool;
 
-        public Toddler(bool inPreSchool)
+        public Toddler(ChildAgeBrackets ageBracket, bool inPreSchool) : base(ageBracket)
         {
-            ageBracket = ChildAgeBrackets.age_0_5;
             this.inPreSchool = inPreSchool;
+        }
+    }
+
+    public class AdultChild : Child
+    {
+        public bool hasDriversLicense;
+        public Employment employment;
+
+        public AdultChild(ChildAgeBrackets ageBracket, bool hasDriversLicense, Employment employment) : base(ageBracket)
+        {
+            this.hasDriversLicense = hasDriversLicense;
+            this.employment = employment;
         }
     }
 
     public struct HouseholdDataAdvanced
     {
         public HouseholdType householdType;
-        public int adultCount, childCount, vehicleCount;
-        public HouseholdPerson[] people;
+        public int adultCount, childCount, vehicleCount, driversLicenseCount;
+        public HouseholdPerson[] persons;
 
         public HouseholdDataAdvanced(HouseholdDemographicsAdvanced demographics)
         {
+            driversLicenseCount = 0;
+
             householdType = demographics.GetHouseholdType();
 
             if((int)householdType < 3)
@@ -113,6 +126,7 @@ namespace PREACT.Evacuation
                     adultAgeBracket = demographics.GetAdultAgeBracket(householdType);
                 }
                 bool hasLicense = demographics.GetLicense(householdType, adultAgeBracket);
+                driversLicenseCount += hasLicense ? 1 : 0;
                 bool hasDisability = demographics.GetDisability(householdType, adultAgeBracket);
                 bool isEmployed = demographics.GetEmployment(householdType, adultAgeBracket);
                 employedCount += isEmployed ? 1 : 0;
@@ -131,21 +145,33 @@ namespace PREACT.Evacuation
                 ChildAgeBrackets childAgeBracket = demographics.GetChildAgeBracket(householdType);
                 if(childAgeBracket == ChildAgeBrackets.age_0_5)
                 {
-                    bool isInPreSchool = demographics.GetWorkFromHome(householdType);
-                    children[i] = new Toddler(childAgeBracket, );
+                    bool isInPreSchool = demographics.GetInPreSchool(householdType);
+
+                    children[i] = new Toddler(childAgeBracket, isInPreSchool);
                 }
                 else
                 {
-                    if (childAgeBracket > ChildAgeBrackets.age_18_24)
+                    if (childAgeBracket >= ChildAgeBrackets.age_18_24)
                     {
+                        bool hasLicense = demographics.GetLicense(householdType, adultAgeBracket);
+                        driversLicenseCount += hasLicense ? 1 : 0;
+                        bool isEmployed = demographics.GetEmployment(householdType, adultAgeBracket);
+                        employedCount += isEmployed ? 1 : 0;
+                        Employment employment = isEmployed ? Employment.WorkAtWork : Employment.None;
+                        bool workingFromHome = demographics.GetWorkFromHome(householdType);
+
+                        children[i] = new AdultChild(childAgeBracket, hasLicense, employment);
                     }
+                    else
+                    {
                         children[i] = new Child(childAgeBracket);
+                    }                    
                 }    
             }
 
-            people = new HouseholdPerson[adultCount + childCount];
+            persons = new HouseholdPerson[adultCount + childCount];
 
-            //we must consider the amount of children and emplyment here
+            //TODO: we must consider the amount of children and employment here, and licenses
             vehicleCount = demographics.GetVehicleCount(householdType);
         }
     }

@@ -24,7 +24,7 @@ namespace PREACT.Evacuation
     }
 
     /// <summary>
-    /// Response curve used for when people will start evacuating.
+    /// Response curve used for when persons will start evacuating.
     /// Time relative to evacuation order being announced.
     /// </summary>
     public struct ResponseCurve

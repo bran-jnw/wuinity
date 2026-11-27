@@ -14,7 +14,7 @@ using PREACT.Math;
 
 namespace PREACT.Pedestrian
 {
-    //Simple human evacuation simulator that lumps households of people into one unit.
+    //Simple human evacuation simulator that lumps households of persons into one unit.
     [System.Serializable]
     public class MacroHouseholdSim : PedestrianModule
     {
@@ -38,7 +38,7 @@ namespace PREACT.Pedestrian
         {
             PopulateSimulation(simulation.Input.Population.Data.Households);
             output = new List<string>();
-            output.Add("Time(s),Households remaining,People remaining,Total households responded, Total people responded,Total households reached access point,Total people reached access point,Total vehicleCount used");
+            output.Add("Time(s),Households remaining,People remaining,Total households responded, Total persons responded,Total households reached access point,Total persons reached access point,Total vehicleCount used");
         }
 
         public override int GetTotalPopulation()
@@ -87,7 +87,7 @@ namespace PREACT.Pedestrian
                     evacuationDone = true;
                 }
 
-                //Time(s),Households remaining,People remaining,Total households responded, Total people responded,Total households reached car,Total people reached car,Total _vehicleCount activated,Avg. walking dist.
+                //Time(s),Households remaining,People remaining,Total households responded, Total persons responded,Total households reached car,Total persons reached car,Total _vehicleCount activated,Avg. walking dist.
                 output.Add(currentTime + "," + _householdsRemaining + "," + _peopleRemaining + "," + totalHouseholdsReacted + "," + totalPeopleReacted + "," + _householdsReachedAccessPoint + "," + _peopleReachedAccessPoint + "," + _vehiclesReached);
                 //string output = currentTime + "," +  peopleWhoReachedCar";
                 //SaveToFile(output, false);
@@ -155,6 +155,7 @@ namespace PREACT.Pedestrian
             {
                 ++_householdsWaitingForPickup;
                 _peopleWaitingForPickup += household.PeopleInHousehold;
+                return;
             }
 
             if (_simulation.Input.TrafficModule.Enabled)
@@ -266,9 +267,9 @@ namespace PREACT.Pedestrian
                 _macroHouseholds[i].CollectNeighbors();
             }
 
-            Engine.Message(_simulation, Engine.LogType.Warning, $"Number of households/people culled outside of defined groups: {culledHouseholdsOutsideGroups}/{culledPeopleOutsideGroups}");
-            Engine.Message(_simulation, Engine.LogType.Warning, $"Number of households/people culled outside of defined simulation domain: {culledHouseholdsOutsideDomain}/{culledPeopleOutsideDomain}");
-            Engine.Message(_simulation, Engine.LogType.Warning, $"Number of households/people without vehicleCount: {householdswithoutVehicles}/{peoplewithoutVehicles}");
+            Engine.Message(_simulation, Engine.LogType.Warning, $"Number of households/persons culled outside of defined groups: {culledHouseholdsOutsideGroups}/{culledPeopleOutsideGroups}");
+            Engine.Message(_simulation, Engine.LogType.Warning, $"Number of households/persons culled outside of defined simulation domain: {culledHouseholdsOutsideDomain}/{culledPeopleOutsideDomain}");
+            Engine.Message(_simulation, Engine.LogType.Warning, $"Number of households/persons without vehicleCount: {householdswithoutVehicles}/{peoplewithoutVehicles}");
             Engine.Message(_simulation, Engine.LogType.Log, $"Total included population: {_totalPopulation}.");
             Engine.Message(_simulation, Engine.LogType.Log, $"Total included households: {_totalHouseholds}.");
             Engine.Message(_simulation, Engine.LogType.Log, $"Total vehicle count: {_totalVehicles}.");

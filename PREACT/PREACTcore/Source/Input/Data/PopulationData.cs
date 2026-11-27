@@ -91,7 +91,7 @@ namespace PREACT.Input
                     if(totalPopulation > 0)
                     {
                         success = true;
-                        Engine.Message(null, Engine.LogType.Log, "Loaded population " + Path.GetFileNameWithoutExtension(filePath) + " containing " + totalPopulation + " people and " + householdData.Length + " households.");
+                        Engine.Message(null, Engine.LogType.Log, "Loaded population " + Path.GetFileNameWithoutExtension(filePath) + " containing " + totalPopulation + " persons and " + householdData.Length + " households.");
                     }
                     else
                     {

@@ -224,7 +224,7 @@ namespace PREACT.Population
 
             double cellSizeX = RealWorldSize.x / CellCount.x;
             double cellSizeY = RealWorldSize.y / CellCount.y;
-            double cellArea = cellSizeX * cellSizeY / (1000000d); // people/square km
+            double cellArea = cellSizeX * cellSizeY / (1000000d); // persons/square km
             TotalPopulation = 0;
             for (int y = 0; y < CellCount.y; ++y)
             {

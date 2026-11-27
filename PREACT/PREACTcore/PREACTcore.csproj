@@ -25,6 +25,7 @@
     <PackageReference Include="Itinero" Version="1.5.1" />
     <PackageReference Include="Itinero.IO.Osm" Version="1.5.1" />
     <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageReference Include="OsmSharp.IO.API" Version="1.0.5" />
     <PackageReference Include="SGP.NET" Version="1.6.2" />
     <PackageReference Include="System.Text.Json" Version="11.0.0" />

@@ -114,7 +114,7 @@ namespace PREACT.Evacuation
             //now we need to see if there is any restriciton on flow
             if (_maxFlow <= 0 || _currentVehicleFlow < _maxFlow)
             {
-                //add new _vehicleCount and people that has arrived during timestep
+                //add new _vehicleCount and persons that has arrived during timestep
                 ++_timeStepVehicles;
                 _vehicles.Add(arrivingVehicle);
                 _currentPeople += arrivingVehicle.NumberOfPeople;               
@@ -178,7 +178,7 @@ namespace PREACT.Evacuation
                     Engine.Message(_simulation, Engine.LogType.Log, "Additional car arrived at " + _name + ", arrived during same time step.");
                 }*/
 
-                //track and respond people
+                //track and respond persons
                 if (_maxPeople > 0 && _currentPeople >= _maxPeople && !_blocked)
                 {
                     _blocked = true;                    
@@ -186,12 +186,12 @@ namespace PREACT.Evacuation
                 }
                 /*else if (_maxPeople > 0 && _currentPeople > _maxPeople)
                 {
-                    Engine.Message(_simulation, Engine.LogType.Log, "Additional people arrived at " + _name + ", arrived during same time step.");
+                    Engine.Message(_simulation, Engine.LogType.Log, "Additional persons arrived at " + _name + ", arrived during same time step.");
                 }*/
 
                 if(_blocked)
                 {
-                    Engine.Message(_simulation, Engine.LogType.Event, "Shelter " + _name + " has reached people capacity, arriving _vehicleCount will be re-directed.");
+                    Engine.Message(_simulation, Engine.LogType.Event, "Shelter " + _name + " has reached persons capacity, arriving _vehicleCount will be re-directed.");
                 }
             }
         }        

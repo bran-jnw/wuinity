@@ -44,7 +44,7 @@ namespace PREACT
         {
             if(selectedRouteIndex == -1)
             {
-                simulation.Stop("No route selected (likely due to all routes being blocked), people will get stuck.", true);
+                simulation.Stop("No route selected (likely due to all routes being blocked), persons will get stuck.", true);
                 return;
             }
 

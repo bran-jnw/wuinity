@@ -150,7 +150,7 @@ namespace PREACT.Visualization
         private byte[] GetNewVehiclesData()
         {
             _readingData = true;
-            //vehicle Id, number of people, class of vehicle, destination name
+            //vehicle Id, number of persons, class of vehicle, destination name
             List<byte> data = new List<byte>();
             while(_newVehiclesNotSent.Count > 0)
             {
@@ -169,7 +169,7 @@ namespace PREACT.Visualization
         private byte[] GetDestinationsData()
         {            
             List<Evacuation.EvacuationDestination> destinations = _engine.Simulation.Evacuation.Destinations;
-            //name, type, total _vehicleCount, total people, total travel time, average travel time
+            //name, type, total _vehicleCount, total persons, total travel time, average travel time
             List<byte> data = new List<byte>();
             for(int i = 0; i < destinations.Count; ++i)
             {

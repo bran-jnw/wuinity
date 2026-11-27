@@ -416,7 +416,7 @@ namespace WUInity
                     float xCellSize = (float)(_engine.WorkingData.LocalGPWData.RealWorldSize.x / _engine.WorkingData.LocalGPWData.CellCount.x);
                     float yCellSize = (float)(_engine.WorkingData.LocalGPWData.RealWorldSize.y / _engine.WorkingData.LocalGPWData.CellCount.y);
                     double cellArea = xCellSize * yCellSize / (1000000d);
-                    dataSampleString = "GPW people count: " + System.Convert.ToInt32(_engine.WorkingData.LocalGPWData.GetDensitySimulationSpace(new PREACT.Math.Vector2d(pos.x, pos.z)) * cellArea);
+                    dataSampleString = "GPW persons count: " + System.Convert.ToInt32(_engine.WorkingData.LocalGPWData.GetDensitySimulationSpace(new PREACT.Math.Vector2d(pos.x, pos.z)) * cellArea);
                 }
                 else
                 {
@@ -440,18 +440,18 @@ namespace WUInity
             {
                 if (dataSampleMode == DataSampleMode.PopulationMap)
                 {
-                    dataSampleString = "Interpolated people count: " + _engine.WorkingData.PopulationMap.GetPeopleCount(x, y);
+                    dataSampleString = "Interpolated persons count: " + _engine.WorkingData.PopulationMap.GetPeopleCount(x, y);
                 }
                 /*else if (dataSampleMode == DataSampleMode.TrafficDens)
                 {
-                    int people = currentPeopleInCells[x + y * _input.Evacuation.Data.CellCount.x];
-                    dataSampleString = "People: " + people;
+                    int persons = currentPeopleInCells[x + y * _input.Evacuation.Data.CellCount.x];
+                    dataSampleString = "People: " + persons;
                     if (currenttrafficDensityData != null && currenttrafficDensityData[x + y * _input.Evacuation.Data.CellCount.x] != null)
                     {
                         int peopleInCars = currenttrafficDensityData[x + y * _input.Evacuation.Data.CellCount.x].peopleCount;
                         int _vehicleCount = currenttrafficDensityData[x + y * _input.Evacuation.Data.CellCount.x].carCount;
 
-                        dataSampleString += " | People in _vehicleCount: " + peopleInCars + " (Cars: " + _vehicleCount + "). Total people " + (people + peopleInCars);
+                        dataSampleString += " | People in _vehicleCount: " + peopleInCars + " (Cars: " + _vehicleCount + "). Total persons " + (persons + peopleInCars);
                     }
                 }*/
             }

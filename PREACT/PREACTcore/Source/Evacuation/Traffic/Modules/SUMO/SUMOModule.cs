@@ -61,10 +61,10 @@ namespace PREACT.Traffic
                 _validStartPositions = new List<LIBSUMO.TraCIRoadPosition>();
 
                 output = new List<string>();
-                string header = "Time(s),Total _vehicleCount injected, Total _vehicleCount arrived,Current _vehicleCount in system,Exiting people,Total Sumo _vehicleCount injected,Total Sumo _vehicleCount arrived";
+                string header = "Time(s),Total _vehicleCount injected, Total _vehicleCount arrived,Current _vehicleCount in system,Exiting persons,Total Sumo _vehicleCount injected,Total Sumo _vehicleCount arrived";
                 for (int i = 0; i < _simulation.Evacuation.Destinations.Count; ++i)
                 {
-                    header += "," + _simulation.Evacuation.Destinations[i].Name + " people arrived";
+                    header += "," + _simulation.Evacuation.Destinations[i].Name + " persons arrived";
                     header += "," + _simulation.Evacuation.Destinations[i].Name + " _vehicleCount arrived";
                     header += "," + _simulation.Evacuation.Destinations[i].Name + " flow [veh./h]";
                 }
@@ -208,7 +208,7 @@ namespace PREACT.Traffic
                 }
             }
 
-            //Time(s),Total _vehicleCount injected, Total _vehicleCount arrived,Current _vehicleCount in system, Exiting people
+            //Time(s),Total _vehicleCount injected, Total _vehicleCount arrived,Current _vehicleCount in system, Exiting persons
             string dataLine = currentTime + "," + totalVehiclesInjected + "," + totalVehiclesArrived + "," + currentVehiclessInSystem + "," + totalPeopleArrived + "," + totalSumoVehiclesInjected + "," + totalSumoVehiclesArrived;
             for (int i = 0; i < _simulation.Evacuation.Destinations.Count; ++i)
             {
