@@ -46,14 +46,24 @@ namespace PREACT
                 {
                     engineTask = new EngineTask(EngineTask.ExecutionMode.Serial, 1, 0);
                 }
-                //parallel run and its following processes
-                else if(args.Length >= 3)
+                //parallel run and its following processes, need at least 3 parameters: file path, number of runs
+                else if (args.Length >= 2)
                 {
                     int numberOfRuns, batchSize, simulationIndexOffset;
 
                     int.TryParse(args[1], out numberOfRuns);
-                    int.TryParse(args[2], out batchSize);
-                    int.TryParse(args[3], out simulationIndexOffset);
+
+                    batchSize = 1;
+                    if (args.Length > 2)
+                    {
+                        int.TryParse(args[2], out batchSize);
+                    }
+
+                    simulationIndexOffset = 0;
+                    if (args.Length > 3)
+                    {
+                        int.TryParse(args[3], out simulationIndexOffset);
+                    }                    
 
                     if (numberOfRuns > 1)
                     {

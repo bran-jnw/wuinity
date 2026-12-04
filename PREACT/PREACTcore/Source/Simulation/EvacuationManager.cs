@@ -327,7 +327,7 @@ namespace PREACT.Evacuation
             {
                 EvacuationGroup eG = evacuationOrderEvent.EvacuationGroups[i];
                 _pedestrianModule.SendEvacuationSignal(_simulation.Time.SimulationTime, eG);
-                Engine.Message(_simulation, Engine.LogType.Event, $"Group {eG.Name} was isues an evacuation order via user specified evacEvent ({evacuationOrderEvent.Name}).");
+                Engine.Message(_simulation, Engine.LogType.Event, $"Group {eG.Name} was issued an evacuation order via user specified evacEvent ({evacuationOrderEvent.Name}).");
             }            
         }
 

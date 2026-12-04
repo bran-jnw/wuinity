@@ -42,7 +42,7 @@ namespace PREACT.Traffic
                 _sumoVehicles = new Dictionary<string, SUMOVehicle>();
                 string configFile = Path.Combine(_simulation.Engine.WorkingFolder, _simulation.Input.TrafficModule.SumoInput.ConfigurationFile);
                 //see here for options https://sumo.dlr.de/docs/sumo.html, setting input file, start and end time
-                LIBSUMO.Simulation.start(new LIBSUMO.StringVector(new String[] { "sumo", "-c", configFile, "-b", "0.0", "-e", _simulation.Time.SimulationEndTime.ToString() }));
+                LIBSUMO.Simulation.start(new LIBSUMO.StringVector(new String[] { "sumo", "-c", configFile, "-b", "0.0", "-e", _simulation.Time.SimulationEndTime.ToString()}));
 
                 //check if _destinations are valid, if not abort
                 ValidateDestinations(simulation.Evacuation.Destinations, out bool allValid);

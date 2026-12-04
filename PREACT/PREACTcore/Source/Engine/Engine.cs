@@ -237,7 +237,7 @@ namespace PREACT
                 }
             }
 
-            PostSimulations();
+            PostSimulations(engineTask);
         }
 
         private void RunSimulationsParallelProcess(EngineTask engineTask)
@@ -315,7 +315,7 @@ namespace PREACT
                 }
             }
 
-            PostSimulations();
+            PostSimulations(engineTask);
         }
 
         private List<double> ParseArrivalData(string filePath, out bool success)
@@ -386,7 +386,7 @@ namespace PREACT
                 }
             }                
 
-            PostSimulations();
+            PostSimulations(engineTask);
         }
 
         private void PreSimulations(EngineTask engineTask)
@@ -432,7 +432,7 @@ namespace PREACT
             }
         }
         
-        private void PostSimulations()
+        private void PostSimulations(EngineTask engineTask)
         {
             //save functional analysis
             int actualRuns = trafficArrivalDataCollection.Count;
@@ -450,7 +450,7 @@ namespace PREACT
                 }
                 _engineOutput.CreatePlotData(xData, yData);
 
-                if (convergedInSequence >= 10)
+                if (convergedInSequence >= engineTask.ConvergenceMinSequence)
                 {
                     Message(null, LogType.Log, "Average total evacuation time: " + cumulativeTotalEvacTime / actualRuns + " seconds, ran " + actualRuns + " simulations before converging according to user set criteria.");
 

@@ -23,7 +23,7 @@ namespace PREACT.Utility.Analysis
 
             //get data for re-scaling dimension
             int maxDimension = int.MinValue;
-            int minDimension = int.MinValue;
+            int minDimension = int.MaxValue;
             int averageDimension = 0;
             for (int i = 0; i < curves.Count; i++)
             {
@@ -72,18 +72,20 @@ namespace PREACT.Utility.Analysis
             {
                 return data.ToArray();
             }
-            //how big are the jumps in the data set
-            float sampleStep = (float)data.Count / desiredDimension;
             //save first and last value as they are known
             double[] result = new double[desiredDimension];
             result[0] = data[0];
             result[desiredDimension - 1] = data[data.Count - 1];
+            //how big are the jumps in the data set
+            float sampleStep = (float)(data.Count - 1) / (desiredDimension - 1);
             //interpolate the rest of the values
             for (int i = 1; i < desiredDimension - 1; i++)
             {
                 float sample = sampleStep * i;
                 float fraction = sample - (int)sample;
-                result[i] = fraction * data[(int)sample + 1] + data[(int)sample];
+                int lowerIndex = (int)sample;
+                int upperIndex = lowerIndex + 1;
+                result[i] = (1.0f - fraction) * data[lowerIndex] + fraction * data[upperIndex];
             }
 
             return result;
